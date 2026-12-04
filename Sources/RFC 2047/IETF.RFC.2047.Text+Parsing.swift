@@ -9,8 +9,10 @@ extension IETF.RFC.`2047`.Text {
             switch token {
             case .word(let word):
                 segments.append(.word(word))
+
             case .text(let octets):
                 segments.append(.text(octets))
+
             case .space(let octets):
                 let between =
                     index > tokens.startIndex && index + 1 < tokens.endIndex
@@ -54,6 +56,7 @@ extension IETF.RFC.`2047`.Text {
             switch (result.last, segment) {
             case (.text(let previous)?, .text(let next)):
                 result[result.count - 1] = .text(previous + next)
+
             default:
                 result.append(segment)
             }

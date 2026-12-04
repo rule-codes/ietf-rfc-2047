@@ -11,6 +11,7 @@ extension IETF.RFC.`2047`.Encoding {
                 throw .invalidBase64
             }
             return octets
+
         case .q:
             return try Self.quoted(text)
         }
@@ -26,6 +27,7 @@ extension IETF.RFC.`2047`.Encoding {
             case .underscore:
                 octets.append(ASCII.Code.space.byte)
                 position += 1
+
             case .equalsSign:
                 guard position + 2 < text.endIndex,
                     let octet = IETF.RFC.`4648`.Base16.decode(high: text[position + 1], low: text[position + 2])
@@ -34,6 +36,7 @@ extension IETF.RFC.`2047`.Encoding {
                 }
                 octets.append(Byte(bitPattern: octet))
                 position += 3
+
             default:
                 octets.append(code.byte)
                 position += 1
