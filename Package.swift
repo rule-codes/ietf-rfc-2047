@@ -13,8 +13,8 @@ let package = Package(
     ],
     products: [
         .library(
-            name: "RFC 2047",
-            targets: ["RFC 2047"]
+            name: "IETF RFC 2047",
+            targets: ["IETF RFC 2047"]
         )
     ],
     dependencies: [
@@ -26,7 +26,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "RFC 2047",
+            name: "IETF RFC 2047",
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "ASCII", package: "ascii"),
@@ -36,9 +36,9 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "RFC 2047 Tests",
+            name: "IETF RFC 2047 Tests",
             dependencies: [
-                .target(name: "RFC 2047"),
+                .target(name: "IETF RFC 2047"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "RFC 2045", package: "ietf-rfc-2045"),
             ]

@@ -17,12 +17,12 @@ extension IETF.RFC.`2047`.EncodedWord {
             throw .notASCII
         }
         guard codes.count >= 4,
-            codes[0] == .equalsSign, codes[1] == .questionMark,
-            codes[codes.count - 2] == .questionMark, codes[codes.count - 1] == .equalsSign
+            codes.prefix(2).elementsEqual([.equalsSign, .questionMark]),
+            codes.suffix(2).elementsEqual([.questionMark, .equalsSign])
         else {
             throw .missingDelimiters
         }
-        let fields = codes[2..<(codes.count - 2)].split(separator: .questionMark, omittingEmptySubsequences: false)
+        let fields = codes.dropFirst(2).dropLast(2).split(separator: .questionMark, omittingEmptySubsequences: false)
         guard fields.count == 3 else {
             throw .malformedStructure
         }

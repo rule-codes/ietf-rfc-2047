@@ -55,7 +55,8 @@ extension IETF.RFC.`2047`.Text {
         segments.reduce(into: []) { result, segment in
             switch (result.last, segment) {
             case (.text(let previous)?, .text(let next)):
-                result[result.count - 1] = .text(previous + next)
+                result.removeLast()
+                result.append(.text(previous + next))
 
             default:
                 result.append(segment)
