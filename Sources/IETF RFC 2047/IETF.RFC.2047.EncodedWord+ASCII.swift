@@ -1,6 +1,6 @@
 import ASCII
 public import Byte
-import RFC_2045
+import IETF_RFC_2045
 
 extension IETF.RFC.`2047`.EncodedWord {
 

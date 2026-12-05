@@ -31,7 +31,7 @@ let package = Package(
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "Byte", package: "byte"),
-                .product(name: "RFC 2045", package: "ietf-rfc-2045"),
+                .product(name: "IETF RFC 2045", package: "ietf-rfc-2045"),
                 .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
             ]
         ),
@@ -40,7 +40,7 @@ let package = Package(
             dependencies: [
                 .target(name: "IETF RFC 2047"),
                 .product(name: "Byte", package: "byte"),
-                .product(name: "RFC 2045", package: "ietf-rfc-2045"),
+                .product(name: "IETF RFC 2045", package: "ietf-rfc-2045"),
             ]
         ),
     ],
