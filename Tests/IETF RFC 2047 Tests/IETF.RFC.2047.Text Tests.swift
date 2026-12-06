@@ -1,6 +1,6 @@
 import Byte
-import IETF_RFC_2047
 import IETF_RFC_2045
+import IETF_RFC_2047
 import Testing
 
 enum `IETF.RFC.2047.Text Tests` {}
