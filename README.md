@@ -1,6 +1,6 @@
 # ietf-rfc-2047
 
-Use this package when you read a mail header that may contain encoded words such as `=?ISO-8859-1?Q?Keld_J=F8rn_Simonsen?=`. Start from `IETF.RFC.`2047`.Text` for a whole header value and `IETF.RFC.`2047`.EncodedWord` for a single word. The package decodes to octets and names their charset. It does not convert them to a Swift string and does not encode. For encoded parameter values such as non-ASCII filenames, use swift-rfc-2231.
+Use this package when you read a mail header that may contain encoded words such as `=?ISO-8859-1?Q?Keld_J=F8rn_Simonsen?=`. Start from `IETF.RFC.`2047`.Text` for a whole header value and `IETF.RFC.`2047`.EncodedWord` for a single word. The package decodes to octets and names their charset. It does not convert them to a Swift string and does not encode. For encoded parameter values such as non-ASCII filenames, use ietf-rfc-2231.
 
 ## Laws
 
