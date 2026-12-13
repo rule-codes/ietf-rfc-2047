@@ -16,10 +16,9 @@ extension IETF.RFC.`2047`.EncodedWord {
         } catch {
             throw .notASCII
         }
-        let last = codes.count - 1
         guard codes.count >= 4,
             codes[0] == .equalsSign, codes[1] == .questionMark,
-            codes[last - 1] == .questionMark, codes[last] == .equalsSign
+            codes[codes.endIndex - 2] == .questionMark, codes[codes.endIndex - 1] == .equalsSign
         else {
             throw .missingDelimiters
         }

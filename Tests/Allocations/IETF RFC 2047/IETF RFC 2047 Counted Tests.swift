@@ -17,20 +17,20 @@
         @Test func `IETF.RFC.2047.Encoding.decode(_:)`() throws {
             let word = try IETF.RFC.`2047`.EncodedWord("=?US-ASCII?Q?Keith_Moore?=")
             Self.record("IETF.RFC.`2047`.Encoding.decode(_:)", expected: 1) {
-                Benchmark.consume(try? word.encoding.decode(word.text))
+                do { Benchmark.consume(try word.encoding.decode(word.text)) } catch {}
             }
         }
 
         @Test func `IETF.RFC.2047.EncodedWord.init(_:)`() {
             Self.record("IETF.RFC.`2047`.EncodedWord.init(_:)", expected: 26) {
-                Benchmark.consume(try? IETF.RFC.`2047`.EncodedWord("=?US-ASCII?Q?Keith_Moore?="))
+                do { Benchmark.consume(try IETF.RFC.`2047`.EncodedWord("=?US-ASCII?Q?Keith_Moore?=")) } catch {}
             }
         }
 
         @Test func `IETF.RFC.2047.EncodedWord.init(ascii:)`() {
             let bytes = [Byte](utf8: "=?US-ASCII?Q?Keith_Moore?=")
             Self.record("IETF.RFC.`2047`.EncodedWord.init(ascii:)", expected: 51) {
-                Benchmark.consume(try? IETF.RFC.`2047`.EncodedWord(ascii: bytes))
+                do { Benchmark.consume(try IETF.RFC.`2047`.EncodedWord(ascii: bytes)) } catch {}
             }
         }
 
@@ -46,7 +46,7 @@
         @Test func `IETF.RFC.2047.EncodedWord.octets`() throws {
             let word = try IETF.RFC.`2047`.EncodedWord("=?US-ASCII?Q?Keith_Moore?=")
             Self.record("IETF.RFC.`2047`.EncodedWord.octets", expected: 1) {
-                Benchmark.consume(try? word.octets)
+                do { Benchmark.consume(try word.octets) } catch {}
             }
         }
 
