@@ -1,6 +1,6 @@
 extension IETF.RFC.`2047`.EncodedWord {
 
-    public enum Error: Swift.Error, Sendable, Equatable {
+    public enum Error: Swift.Error, Equatable {
 
         case notASCII
 
