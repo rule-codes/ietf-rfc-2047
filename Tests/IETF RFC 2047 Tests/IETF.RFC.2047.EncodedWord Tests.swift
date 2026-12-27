@@ -67,6 +67,29 @@ extension `IETF.RFC.2047.EncodedWord Tests`.Test.`Edge Case` {
         #expect(throws: IETF.RFC.`2047`.EncodedWord.Error.missingDelimiters) {
             try IETF.RFC.`2047`.EncodedWord("=?US-ASCII?Q?a?")
         }
+        #expect(throws: IETF.RFC.`2047`.EncodedWord.Error.missingDelimiters) {
+            try IETF.RFC.`2047`.EncodedWord("=!US-ASCII?Q?a?=")
+        }
+        #expect(throws: IETF.RFC.`2047`.EncodedWord.Error.missingDelimiters) {
+            try IETF.RFC.`2047`.EncodedWord("=?US-ASCII?Q?a!=")
+        }
+    }
+
+    @Test(arguments: ["", "=", "=?", "=?="])
+    func `a word too short for both delimiters is refused`(_ word: String) {
+        #expect(throws: IETF.RFC.`2047`.EncodedWord.Error.missingDelimiters) {
+            try IETF.RFC.`2047`.EncodedWord(word)
+        }
+    }
+
+    @Test
+    func `delimiters without fields are refused`() {
+        #expect(throws: IETF.RFC.`2047`.EncodedWord.Error.malformedStructure) {
+            try IETF.RFC.`2047`.EncodedWord("=??=")
+        }
+        #expect(throws: IETF.RFC.`2047`.EncodedWord.Error.unknownEncoding) {
+            try IETF.RFC.`2047`.EncodedWord("=?US-ASCII??a?=")
+        }
     }
 
     @Test
@@ -96,6 +119,20 @@ extension `IETF.RFC.2047.EncodedWord Tests`.Test.`Edge Case` {
         }
     }
 
+    @Test(arguments: Array("()<>@,;:\"/[].=\\ \t\u{7F}"))
+    func `a charset with an especial, a space or a control is refused`(_ character: Character) {
+        #expect(throws: IETF.RFC.`2047`.EncodedWord.Error.invalidCharset) {
+            try IETF.RFC.`2047`.EncodedWord("=?a\(character)b?Q?a?=")
+        }
+    }
+
+    @Test
+    func `encoded text with a space is refused`() {
+        #expect(throws: IETF.RFC.`2047`.EncodedWord.Error.invalidText) {
+            try IETF.RFC.`2047`.EncodedWord("=?US-ASCII?Q?a b?=")
+        }
+    }
+
     @Test
     func `empty encoded text is refused`() {
         #expect(throws: IETF.RFC.`2047`.EncodedWord.Error.invalidText) {
@@ -115,6 +152,9 @@ extension `IETF.RFC.2047.EncodedWord Tests`.Test.`Edge Case` {
         let truncated = try IETF.RFC.`2047`.EncodedWord("=?US-ASCII?Q?a=4?=")
         let invalid = try IETF.RFC.`2047`.EncodedWord("=?US-ASCII?Q?a=ZZ?=")
 
+        let bare = try IETF.RFC.`2047`.EncodedWord("=?US-ASCII?Q?a=?=")
+
+        #expect(throws: IETF.RFC.`2047`.EncodedWord.Error.invalidQuotedOctet) { try bare.octets }
         #expect(throws: IETF.RFC.`2047`.EncodedWord.Error.invalidQuotedOctet) { try truncated.octets }
         #expect(throws: IETF.RFC.`2047`.EncodedWord.Error.invalidQuotedOctet) { try invalid.octets }
     }

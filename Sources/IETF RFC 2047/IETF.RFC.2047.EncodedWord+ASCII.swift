@@ -17,8 +17,8 @@ extension IETF.RFC.`2047`.EncodedWord {
             throw .notASCII
         }
         guard codes.count >= 4,
-            codes[0] == .equalsSign, codes[1] == .questionMark,
-            codes[codes.endIndex - 2] == .questionMark, codes[codes.endIndex - 1] == .equalsSign
+            codes.first == .equalsSign, codes.dropFirst().first == .questionMark,
+            codes.dropLast().last == .questionMark, codes.last == .equalsSign
         else {
             throw .missingDelimiters
         }
@@ -26,31 +26,22 @@ extension IETF.RFC.`2047`.EncodedWord {
         guard fields.count == 3 else {
             throw .malformedStructure
         }
-        let charset = Array(fields[0])
-        guard !charset.isEmpty, charset.allSatisfy(Self.isToken) else {
+        guard !fields[0].contains(.period) else {
             throw .invalidCharset
         }
-        guard fields[1].count == 1, let encoding = IETF.RFC.`2047`.Encoding(fields[1][fields[1].startIndex]) else {
-            throw .unknownEncoding
-        }
-        let text = Array(fields[2])
-        guard !text.isEmpty, text.allSatisfy({ $0.isVisible && $0 != .questionMark }) else {
-            throw .invalidText
-        }
-        let name: IETF.RFC.`2045`.Charset
+        let charset: IETF.RFC.`2045`.Charset
         do throws(IETF.RFC.`2045`.Charset.Error) {
-            name = try IETF.RFC.`2045`.Charset(ascii: charset.map(\.byte))
+            charset = try IETF.RFC.`2045`.Charset(ascii: fields[0].map(\.byte))
         } catch {
             throw .invalidCharset
         }
-        self.init(charset: name, encoding: encoding, text: text)
+        guard fields[1].count == 1, let encoding = fields[1].first.flatMap(IETF.RFC.`2047`.Encoding.init) else {
+            throw .unknownEncoding
+        }
+        let text = Array(fields[2])
+        guard !text.isEmpty, text.allSatisfy(\.isVisible) else {
+            throw .invalidText
+        }
+        self.init(charset: charset, encoding: encoding, text: text)
     }
-
-    private static func isToken(_ code: ASCII.Code) -> Bool {
-        code.isVisible && !especials.contains(code.underlying)
-    }
-
-    private static let especials: Set<UInt8> = [
-        0x28, 0x29, 0x3C, 0x3E, 0x40, 0x2C, 0x3B, 0x3A, 0x22, 0x2F, 0x5B, 0x5D, 0x3F, 0x2E, 0x3D, 0x5C,
-    ]
 }

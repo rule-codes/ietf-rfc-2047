@@ -20,17 +20,19 @@ extension IETF.RFC.`2047`.Encoding {
     private static func quoted(_ text: [ASCII.Code]) throws(IETF.RFC.`2047`.EncodedWord.Error) -> [Byte] {
         var octets: [Byte] = []
         octets.reserveCapacity(text.count)
-        var position = text.startIndex
-        while position < text.endIndex {
-            let code = text[position]
+        let codes = text.span
+        var position = 0
+        while position < codes.count {
+            let code = codes[position]
             switch code {
             case .underscore:
                 octets.append(ASCII.Code.space.byte)
                 position += 1
 
             case .equalsSign:
-                guard position + 2 < text.endIndex,
-                    let octet = IETF.RFC.`4648`.Base16.decode(high: text[position + 1], low: text[position + 2])
+                let low = position + 2
+                guard low < codes.count,
+                    let octet = IETF.RFC.`4648`.Base16.decode(high: codes[low - 1], low: codes[low])
                 else {
                     throw .invalidQuotedOctet
                 }
