@@ -25,7 +25,7 @@ extension `IETF.RFC.2047.Text Tests` {
                 case .word(let word): octets += try word.octets
                 }
             }
-            return String(decoding: octets.map(\.bitPattern), as: UTF8.self)
+            return String(decoding: octets, as: UTF8.self)
         }
     }
 }
