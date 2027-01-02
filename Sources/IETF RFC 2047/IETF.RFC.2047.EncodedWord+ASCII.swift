@@ -5,7 +5,7 @@ import IETF_RFC_2045
 extension IETF.RFC.`2047`.EncodedWord {
 
     public init(_ string: some StringProtocol) throws(Error) {
-        try self.init(ascii: string.utf8.map(Byte.init(bitPattern:)))
+        try self.init(ascii: [Byte](bitPatterns: string.utf8))
     }
 
     public init<Bytes: Swift.Collection>(ascii bytes: Bytes) throws(Error)
@@ -31,7 +31,7 @@ extension IETF.RFC.`2047`.EncodedWord {
         }
         let charset: IETF.RFC.`2045`.Charset
         do throws(IETF.RFC.`2045`.Charset.Error) {
-            charset = try IETF.RFC.`2045`.Charset(ascii: fields[0].map(\.byte))
+            charset = try IETF.RFC.`2045`.Charset(ascii: fields[0].map { $0.byte })
         } catch {
             throw .invalidCharset
         }
@@ -39,7 +39,7 @@ extension IETF.RFC.`2047`.EncodedWord {
             throw .unknownEncoding
         }
         let text = Array(fields[2])
-        guard !text.isEmpty, text.allSatisfy(\.isVisible) else {
+        guard !text.isEmpty, text.allSatisfy({ $0.isVisible }) else {
             throw .invalidText
         }
         self.init(charset: charset, encoding: encoding, text: text)
